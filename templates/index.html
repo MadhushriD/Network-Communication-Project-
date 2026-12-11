@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetTalk — Real-Time Chat</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+</head><body>
+<div class="shell">
+<header><div class="brand"><span class="logo">N</span><div><b>NetTalk</b><small>REAL-TIME NETWORK CHAT</small></div></div><div class="connection"><i id="dot"></i><span id="connection">Connecting…</span></div></header>
+<main>
+<section id="welcome" class="welcome">
+<div class="art"><span class="bubble b1">Hello!</span><span class="bubble b2">Hi there 👋</span></div>
+<p class="eyebrow">VTU COMPUTER NETWORKS MINI PROJECT</p>
+<h1>Talk. Connect.<br><span>Share instantly.</span></h1>
+<p class="intro">Create a chat room and exchange messages with classmates on the same network.</p>
+<form id="joinForm" class="join-card">
+<label for="username">Your display name</label><input id="username" maxlength="20" placeholder="e.g. Ananya" required>
+<label for="room">Room code</label><input id="room" maxlength="24" value="VTU-CN-101" required>
+<small>Share the same room code with your friends.</small>
+<button class="primary" type="submit">Join chat room <b>→</b></button><p id="joinError" class="error"></p>
+</form></section>
+<section id="chat" class="chat hidden">
+<aside><p class="side-label">CURRENT ROOM</p><h3># <span id="roomName">VTU-CN-101</span></h3><hr>
+<div class="side-label people">PEOPLE IN ROOM <span id="memberCount">0</span></div><ul id="userList"></ul>
+<div class="note"><b>⌁ Connected by network</b><small>Messages travel through the Python server using Socket.IO.</small></div>
+<button id="leave" class="leave">← Leave room</button></aside>
+<div class="conversation"><div class="chat-head"><div><b>Room conversation</b><small>Messages appear instantly for everyone here</small></div><span class="live">● LIVE ROOM</span></div>
+<div id="messages" class="messages"><div class="empty"><b>Welcome to your room</b><p>Send the first message to start chatting.</p></div></div>
+<div id="typing" class="typing"></div><form id="messageForm" class="composer"><input id="messageInput" maxlength="1000" placeholder="Write a message…" autocomplete="off"><button type="submit">➤</button></form><div class="hint">Press Enter to send · Be kind and respectful</div></div>
+</section></main>
+<footer>NetTalk · Python Flask + Socket.IO · Computer Networks Mini Project</footer>
+</div><script src="{{ url_for('static', filename='chat.js') }}"></script></body></html>
